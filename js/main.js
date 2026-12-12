@@ -551,7 +551,7 @@
   }
 
   /**
-   * Contact form submission handler with optional endpoint + clean standalone confirmation.
+   * Contact form submission handler via Web3Forms POST API.
    */
   function initContactForm() {
     var form = document.getElementById("contact-form");
@@ -584,65 +584,77 @@
         return;
       }
 
-      var endpoint = profile.formEndpoint ? profile.formEndpoint.trim() : "";
+      var endpoint = (profile.formEndpoint && profile.formEndpoint.trim()) || "https://api.web3forms.com/submit";
+      var accessKey = (profile.access_key && profile.access_key.trim()) || "ad6ad9ce-fdde-4edf-b7fd-0c8031b5e595";
+      var originalBtnText = submitBtn ? submitBtn.textContent : "Send message ↗";
 
-      if (endpoint) {
+      if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
-        try {
-          var res = await fetch(endpoint, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({ name: name, email: email, message: message })
-          });
+      }
+      feedback.hidden = true;
 
-          if (!res.ok) throw new Error("Request failed");
+      try {
+        var res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: "New Portfolio Enquiry from " + name,
+            name: name,
+            email: email,
+            message: message
+          })
+        });
 
-          feedback.className = "form-feedback w-status-success";
-          feedback.textContent = "Thanks, " + name + "! Your message has been sent successfully.";
-          feedback.hidden = false;
-          form.reset();
-        } catch (_err) {
-          showMailtoFallback(name, email, message, feedback, true);
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Send message ↗";
+        var result = null;
+        if (typeof res.json === "function") {
+          try {
+            result = await res.json();
+          } catch (_parseErr) {
+            result = null;
+          }
         }
-      } else {
-        showMailtoFallback(name, email, message, feedback, false);
+
+        if (!res.ok || (result && result.success === false)) {
+          throw new Error((result && result.message) || "Request failed");
+        }
+
+        feedback.className = "form-feedback w-status-success";
+        feedback.textContent = "Thanks! Your message has been sent directly to Krishna.";
+        feedback.hidden = false;
         form.reset();
+      } catch (_err) {
+        showContactErrorFallback(feedback);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
       }
     });
   }
 
-  function showMailtoFallback(name, email, message, feedback, wasError) {
+  function showContactErrorFallback(feedback) {
     var targetEmail = profile.email || "krishnasahu9446@gmail.com";
-    var subject = encodeURIComponent("Portfolio Inquiry from " + name);
-    var body = encodeURIComponent(
-      "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
-    );
-    var mailtoHref = "mailto:" + targetEmail + "?subject=" + subject + "&body=" + body;
 
-    feedback.className = "form-feedback " + (wasError ? "w-status-error" : "w-status-success");
+    feedback.className = "form-feedback w-status-error";
     feedback.textContent = "";
 
     var msgPara = document.createElement("p");
-    msgPara.textContent = wasError
-      ? "Could not reach the form endpoint right now. You can send your message directly via email:"
-      : "Thanks, " + name + "! Your enquiry draft is ready — click below to send directly via your email client:";
+    msgPara.appendChild(
+      document.createTextNode("Unable to send your message right now. Please try again or reach out directly at ")
+    );
+    var emailLink = document.createElement("a");
+    emailLink.href = "mailto:" + targetEmail;
+    emailLink.className = "w-link";
+    emailLink.textContent = targetEmail;
+    msgPara.appendChild(emailLink);
+    msgPara.appendChild(document.createTextNode("."));
     feedback.appendChild(msgPara);
-
-    var actions = document.createElement("div");
-    actions.className = "form-feedback-actions";
-    var mailLink = document.createElement("a");
-    mailLink.className = "feedback-action-link";
-    mailLink.href = mailtoHref;
-    mailLink.textContent = "Open Email Client ↗";
-    actions.appendChild(mailLink);
-    feedback.appendChild(actions);
 
     feedback.hidden = false;
   }

@@ -18,9 +18,9 @@ window.PORTFOLIO_DATA = {
       // Opens the formatted printable resume page; swap to "assets/Krishna_Sahu_Resume.pdf" if you add a PDF file
       resume: "resume.html"
     },
-    // Optional: add a Formspree / Web3Forms / custom POST endpoint URL.
-    // When left empty, the contact form displays an instant confirmation and mailto option.
-    formEndpoint: ""
+    // Web3Forms POST endpoint and access key for contact form submissions
+    formEndpoint: "https://api.web3forms.com/submit",
+    access_key: "ad6ad9ce-fdde-4edf-b7fd-0c8031b5e595"
   },
 
   projectCategories: [
