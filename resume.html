@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Krishna Sahu</title>
+  <link rel="icon" type="image/png" href="ks-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .resume-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      padding: 0.55rem 1rem;
+      border: 1px solid;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .toolbar-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .resume-sheet {
+      max-width: 920px;
+      margin: 0.5rem auto 3rem;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      border: 1px solid var(--border-color);
+      border-radius: 1.15rem;
+      background: var(--card-bg);
+      box-shadow: 0 18px 50px rgba(23, 33, 28, 0.06);
+    }
+
+    .resume-header {
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .resume-name {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--heading-text);
+    }
+
+    .resume-subtitle {
+      margin-top: 0.35rem;
+      color: var(--muted-text);
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .resume-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.25rem;
+      margin-top: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--body-text);
+    }
+
+    .resume-meta a {
+      color: var(--link-text);
+      text-decoration: none;
+    }
+
+    .resume-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-section {
+      margin-top: 1.65rem;
+    }
+
+    .resume-section-title {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1.5px solid var(--heading-text);
+      color: var(--heading-text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .summary-text {
+      font-size: 0.93rem;
+      line-height: 1.7;
+      color: var(--body-text);
+    }
+
+    .entry {
+      margin-bottom: 1.15rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+    }
+
+    .entry-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--heading-text);
+    }
+
+    .entry-org {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--link-text);
+    }
+
+    .entry-date,
+    .entry-location {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted-text);
+    }
+
+    .entry-bullets {
+      margin: 0.4rem 0 0 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--body-text);
+    }
+
+    .entry-bullets li + li {
+      margin-top: 0.2rem;
+    }
+
+    .entry-stack {
+      margin-top: 0.38rem;
+      font-size: 0.84rem;
+      color: var(--muted-text);
+    }
+
+    .entry-stack strong {
+      color: var(--heading-text);
+      font-weight: 600;
+    }
+
+    .skills-list {
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .skills-row {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .skills-label {
+      font-weight: 700;
+      color: var(--heading-text);
+    }
+
+    .cert-list {
+      margin-left: 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .cert-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    @media (max-width: 640px) {
+      .resume-sheet {
+        margin: 0 0.75rem 2rem;
+      }
+
+      .skills-row {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .resume-toolbar {
+        display: none;
+      }
+
+      .resume-sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      a {
+        color: #17211C;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-toolbar">
+    <a class="toolbar-btn w-btn-outline" href="index.html">← Back to Portfolio</a>
+    <button class="toolbar-btn w-btn-primary" type="button" onclick="window.print()">Print / Save PDF ↓</button>
+  </div>
+
+  <main class="resume-sheet">
+    <header class="resume-header">
+      <h1 class="resume-name">Krishna Sahu</h1>
+      <p class="resume-subtitle">B.Tech student specializing in Artificial Intelligence &amp; Data Science</p>
+      <div class="resume-meta">
+        <span><a href="tel:+919922894459">+91 99228 94459</a></span>
+        <span><a href="mailto:krishnasahu9446@gmail.com">krishnasahu9446@gmail.com</a></span>
+        <span><a href="https://www.linkedin.com/in/krishna-sahu-b5b142290/" target="_blank" rel="noopener noreferrer">linkedin.com/in/krishna-sahu-b5b142290</a></span>
+        <span>Nagpur, India</span>
+      </div>
+    </header>
+
+    <section class="resume-section">
+      <h2 class="resume-section-title">Professional Summary</h2>
+      <p class="summary-text">Motivated and hardworking B.Tech student specializing in Artificial Intelligence &amp; Data Science, with a strong foundation in Machine Learning, Algorithms, Python programming, and data analysis. Seeking internship or entry-level opportunities to apply technical skills, gain practical experience, and contribute to organizational growth.</p>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="resume-section-title">Work Experiences</h2>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">Data Analytics Intern <span class="entry-org">| TRL FutureX</span></h3>
+          <span class="entry-date">Jul 2026 – Oct 2026 • Remote</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>Performed data cleaning, transformation, analysis, and visualization using Excel and SQL.</li>
+          <li>Worked on Spark development, ETL design, and data pipeline workflows.</li>
+        </ul>
+        <p class="entry-stack"><strong>Technologies / Skills Used:</strong> Microsoft Excel, SQL, Data Cleaning, Spark, ETL Design, Data Pipeline Development</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">AI-ML Virtual Intern <span class="entry-org">| EduSkills Foundation</span></h3>
+          <span class="entry-date">Aug 2026 – Oct 2026 • Remote</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>Completed an 8-week AI/ML virtual internship, gaining practical exposure to Python, Machine Learning, and Data Analysis.</li>
+          <li>Engaged in hands-on learning of AI/ML concepts through the India Edu Program.</li>
+        </ul>
+        <p class="entry-stack"><strong>Technologies / Skills Used:</strong> Python, Machine Learning, Artificial Intelligence, Data Analysis</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">Machine Learning Intern <span class="entry-org">| Acmegrade</span></h3>
+          <span class="entry-date">Aug 2025 – Sep 2025 • Remote</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>Applied Python and Machine Learning for data preprocessing and model development.</li>
+          <li>Conducted EDA, implemented ML algorithms, and performed model evaluation through practical projects.</li>
+        </ul>
+        <p class="entry-stack"><strong>Technologies / Skills Used:</strong> Python, Machine Learning, Data Preprocessing, Exploratory Data Analysis (EDA), Model Building &amp; Evaluation</p>
+      </article>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="resume-section-title">Education</h2>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">Priyadarshini College of Engineering <span class="entry-location">| Nagpur, India</span></h3>
+          <span class="entry-date">Aug 2023 – May 2027</span>
+        </div>
+        <div class="entry-row">
+          <span class="entry-org">B.Tech, Artificial Intelligence &amp; Data Science</span>
+          <span class="entry-date">CGPA: 6.75</span>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">Vidya Sadhana Convent High School &amp; Jr. College <span class="entry-location">| Nagpur, India</span></h3>
+          <span class="entry-date">Jul 2021 – Feb 2023</span>
+        </div>
+        <div class="entry-row">
+          <span>Higher Secondary (12th)</span>
+          <span class="entry-date">Percentage: 47%</span>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">Vidya Sadhana Convent High School &amp; Jr. College <span class="entry-location">| Nagpur, India</span></h3>
+          <span class="entry-date">Jan 2019 – Mar 2021</span>
+        </div>
+        <div class="entry-row">
+          <span>Secondary School (10th)</span>
+          <span class="entry-date">Percentage: 75%</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="resume-section-title">Projects</h2>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">GroundVision-ML</h3>
+          <span class="entry-date">Jul 2026 – Dec 2026</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>Developed an ML system to forecast groundwater levels and assess regional groundwater risk using historical and environmental data.</li>
+          <li>Built an interactive map-based visualization to classify regions as Safe, Semi-Critical, Critical, and Over-Exploited.</li>
+        </ul>
+        <p class="entry-stack"><strong>Technologies / Tools Used:</strong> Python, Pandas, NumPy, Scikit-learn, OpenCV, Machine Learning, Deep Learning, Computer Vision</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">ScreenGuard-AI</h3>
+          <span class="entry-date">Sep 2026</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>Developed an image-forensics system to detect manipulated and tampered screenshots using ELA, noise analysis, and pixel-level features.</li>
+          <li>Implemented ML/CNN-based classification to distinguish authentic and manipulated screenshots.</li>
+        </ul>
+        <p class="entry-stack"><strong>Technologies / Tools Used:</strong> Python, OpenCV, Scikit-learn, TensorFlow, PyTorch</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">AI-Powered Resume Screening System</h3>
+          <span class="entry-date">Jul 2026</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>Developed an AI application for resume parsing, information extraction, job matching, and candidate ranking.</li>
+          <li>Built an interactive dashboard for resume evaluation.</li>
+        </ul>
+        <p class="entry-stack"><strong>Technologies / Tools Used:</strong> React.js, TypeScript, Tailwind CSS, TanStack Start, Vite</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title">EMOVISION — Live Face Emotion Detector</h3>
+          <span class="entry-date">Sep 2025</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>Developed a real-time facial emotion detection system with webcam capture and AI-based emotion analysis.</li>
+          <li>Designed an interactive dashboard featuring emotion classification, confidence scores, and detection logs.</li>
+        </ul>
+        <p class="entry-stack"><strong>Technologies / Tools Used:</strong> HTML5, CSS3, JavaScript, Webcam API, Facial Emotion Analysis, AI</p>
+      </article>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="resume-section-title">Skills</h2>
+      <div class="skills-list">
+        <div class="skills-row"><span class="skills-label">Programming Languages:</span><span>Python, SQL, JavaScript</span></div>
+        <div class="skills-row"><span class="skills-label">Databases:</span><span>Supabase, Firebase, MongoDB, SQLite, MySQL</span></div>
+        <div class="skills-row"><span class="skills-label">Frameworks &amp; Libraries:</span><span>Pandas, NumPy, React.js, Tailwind CSS, PyTorch, Flask, Django</span></div>
+        <div class="skills-row"><span class="skills-label">Tools &amp; Platforms:</span><span>GitHub, Jupyter Notebook, VS Code, Git</span></div>
+        <div class="skills-row"><span class="skills-label">Soft Skills:</span><span>Problem Solving, Teamwork, Decision Making</span></div>
+        <div class="skills-row"><span class="skills-label">Languages:</span><span>English, Hindi</span></div>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2 class="resume-section-title">Certifications</h2>
+      <ul class="cert-list">
+        <li><strong>Deloitte Australia – Data Analytics Job Simulation</strong> (Jun 2026)</li>
+        <li><strong>Diploma in Full Stack Python Developer</strong> — Atlanta Computer Institute, Nagpur (Mar 2026)</li>
+        <li><strong>OneRoadmap – AI and Data Scientist</strong> (Dec 2025)</li>
+        <li><strong>Vodafone Idea Foundation – Performance Evaluation in Machine Learning</strong> (Dec 2025)</li>
+        <li><strong>Diploma in C &amp; C++</strong> — Atlanta Computer Institute, Nagpur (Oct 2025)</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
