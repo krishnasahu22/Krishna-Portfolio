@@ -13,7 +13,7 @@ window.PORTFOLIO_DATA = {
     location: "Nagpur, India",
     links: {
       // Add your GitHub profile URL when ready
-      github: "",
+      github: "https://github.com/krishnasahu22",
       linkedin: "https://www.linkedin.com/in/krishna-sahu-b5b142290/",
       // Opens the formatted printable resume page; swap to "assets/Krishna_Sahu_Resume.pdf" if you add a PDF file
       resume: "resume.html"
